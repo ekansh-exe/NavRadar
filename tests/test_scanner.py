@@ -203,6 +203,9 @@ def test_empty_bare_and_damaged_repos(git_repo_factory: GitRepoFactory, tmp_path
     }
     for repo in summary.repos:
         assert bool(repo.git.error_message) == (repo.git.state is RepoState.ERROR)
+    assert summary.total_repos == 5
+    assert summary.unhealthy_repos == 4
+    assert summary.average_health == 0.0
 
 
 def test_repo_deleted_during_the_scan(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:

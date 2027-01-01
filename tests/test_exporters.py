@@ -112,6 +112,12 @@ def test_markdown_escapes_names() -> None:
     assert row.startswith(r"| my\_\[x\]\* \<b\> | a\|b | CLEAN |")
 
 
+def test_markdown_bare_repo_shows_dash_for_health() -> None:
+    bare = make_repo("hub", GitStatus(state=RepoState.BARE))
+    row = export_markdown(make_summary(bare)).splitlines()[-1]
+    assert "| hub | - | BARE | 0/0 | 2.00 KB | 1.00 KB | never | - |" in row
+
+
 def test_markdown_empty_workspace() -> None:
     text = export_markdown(make_summary())
     assert text.endswith("No Git repositories found.")
